@@ -46,6 +46,7 @@ h3{margin:0;font-size:17px;flex:1}.badge{background:#e60023;color:#fff;font-size
 <script>
 let day="12/26";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ALIAS={"fruitszipper":"ふるーつじっぱー ふるっぱー","candytune":"きゃんでぃちゅーん","lesserafim":"るせらふぃむ","creepynuts":"くりーぴーなっつ","asiankungfugeneration":"あじかん","novelbright":"のーべるぶらいと","mazzel":"まーぜる","daice":"だいす","juicejuice":"じゅーすじゅーす","kanaboon":"かなぶーん","flow":"ふろう","reol":"れをる","maisondes":"めぞんで","nomelonnolemon":"のーめろんのーれもん","unfairrule":"あんふぇあるーる","sweetsteady":"すいーとすてでぃ すいすて","cutiestreet":"きゅーてぃーすとりーと きゅーすと","humbreaders":"はんぶれっだーず","04limitedsazabys":"ふぉーりみてっどさざびーず","blueencount":"ぶるーえんかうんと","creephyp":"くりーぷはいぷ","gogovanillas":"ごーごーばにらず","dish":"でぃっしゅ","lisa":"りさ","aimer":"えめ","superbeaver":"すーぱーびーばー","official髭男dism":"ひげだん","kinggnu":"きんぐぬー","vaundy":"ばうんでぃ","ado":"あど","mrsGREENAPPLE":"みせす"};
 function norm(s){return (s||"").toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・\-_.!！?？'’/]/g,"");}
 function apply(){
  const q=norm($("#search").value.trim()),only=$("#only").checked;let visible=0;
@@ -54,7 +55,7 @@ function apply(){
   sec.classList.toggle("hidden",!q&&!isDay);
   sec.querySelectorAll("h2").forEach(h=>h.classList.remove("hidden"));
   sec.querySelectorAll(".card").forEach(c=>{
-   const name=norm((c.dataset.name||"")+" "+(c.querySelector("h3")?.textContent||""));
+   const raw=(c.dataset.name||"")+" "+(c.querySelector("h3")?.textContent||"");const name=norm(raw+" "+(ALIAS[norm(c.querySelector("h3")?.textContent||"")]||""));
    const show=(!q||name.includes(q))&&(!only||c.classList.contains("announced"));
    c.classList.toggle("hidden",!show);if(show)visible++;
   });
