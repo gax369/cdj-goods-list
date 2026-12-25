@@ -38,23 +38,27 @@ h3{margin:0;font-size:17px;flex:1}.badge{background:#e60023;color:#fff;font-size
 <script>
 let day="12/26";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function norm(s){return (s||"").toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・\-_.!！?？'’/]/g,"");}
 function apply(){
- const q=$("#search").value.trim().toLowerCase(),only=$("#only").checked;let visible=0;
+ const q=norm($("#search").value.trim()),only=$("#only").checked;let visible=0;
  $$(".day").forEach(sec=>{
-  const isDay=sec.dataset.day===day;sec.classList.toggle("hidden",!isDay);if(!isDay)return;
+  const isDay=sec.dataset.day===day;
+  sec.classList.toggle("hidden",!q&&!isDay);
   sec.querySelectorAll("h2").forEach(h=>h.classList.remove("hidden"));
   sec.querySelectorAll(".card").forEach(c=>{
-   const show=(!q||c.dataset.name.includes(q))&&(!only||c.classList.contains("announced"));
+   const name=norm((c.dataset.name||"")+" "+(c.querySelector("h3")?.textContent||""));
+   const show=(!q||name.includes(q))&&(!only||c.classList.contains("announced"));
    c.classList.toggle("hidden",!show);if(show)visible++;
   });
-  // hide stage headings with no visible cards
   let h=null,any=false;
   [...sec.children].forEach(el=>{
    if(el.tagName==="H2"){if(h)h.classList.toggle("hidden",!any);h=el;any=false;}
-   else if(!el.classList.contains("hidden"))any=true;
+   else if(el.classList.contains("card")&&!el.classList.contains("hidden"))any=true;
   });
   if(h)h.classList.toggle("hidden",!any);
+  if(q&&![...sec.querySelectorAll(".card")].some(c=>!c.classList.contains("hidden")))sec.classList.add("hidden");
  });
+ $$(".pr-strip").forEach(el=>el.classList.toggle("hidden",!!q));
  $("#empty").classList.toggle("hidden",visible>0);
 }
 $$(".tab").forEach(t=>t.onclick=()=>{day=t.dataset.day;$$(".tab").forEach(x=>x.classList.toggle("active",x===t));apply();});
