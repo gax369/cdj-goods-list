@@ -68,8 +68,12 @@ $("#search").oninput=apply;$("#only").onchange=apply;apply();
 const lb=$("#lightbox"),img=$("#lbimg");let scale=1,tx=0,ty=0,pointers=new Map(),startDist=0,startScale=1,lastTap=0;
 function render(){img.style.transform=`translate(-50%,-50%) translate(${tx}px,${ty}px) scale(${scale})`;}
 function reset(){scale=1;tx=0;ty=0;render();}
-$$(".imgbtn").forEach(b=>b.onclick=()=>{img.src=b.dataset.full;lb.classList.add("open");reset();});
-$("#lbclose").onclick=()=>lb.classList.remove("open");
+let lbOpen=false;
+function lbShow(src){img.src=src;lb.classList.add("open");lbOpen=true;reset();}
+function lbHide(){lb.classList.remove("open");lbOpen=false;pointers.clear();}
+$$(".imgbtn").forEach(b=>b.onclick=()=>{const st={cdjLightbox:1,src:b.dataset.full};if(lbOpen)history.replaceState(st,"",location.href);else history.pushState(st,"",location.href);lbShow(b.dataset.full);});
+$("#lbclose").onclick=()=>{if(lbOpen&&history.state&&history.state.cdjLightbox)history.back();else lbHide();};
+addEventListener("popstate",e=>{if(e.state&&e.state.cdjLightbox)lbShow(e.state.src);else if(lbOpen)lbHide();});
 lb.addEventListener("pointerdown",e=>{if(e.target.id==="lbclose")return;lb.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pointers.size===2){const p=[...pointers.values()];startDist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);startScale=scale;}
  const now=Date.now();if(now-lastTap<300&&pointers.size===1){scale=scale>1?1:2.5;if(scale===1){tx=0;ty=0;}render();}lastTap=now;});
