@@ -44,7 +44,7 @@ h3{margin:0;font-size:17px;flex:1}.badge{background:#e60023;color:#fff;font-size
 </footer>
 <div id="lightbox"><button id="lbclose">✕</button><img id="lbimg" alt=""></div>
 <script>
-let day="12/26";
+let day=(()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));const days=[26,27,29,30,31];if(d.getMonth()!==11)return "12/26";const t=d.getDate();const pick=days.find(x=>x>=t)||31;return "12/"+pick;})();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ALIAS={"fruitszipper":"ふるーつじっぱー ふるっぱー","candytune":"きゃんでぃちゅーん","lesserafim":"るせらふぃむ","creepynuts":"くりーぴーなっつ","asiankungfugeneration":"あじかん","novelbright":"のーべるぶらいと","mazzel":"まーぜる","daice":"だいす","juicejuice":"じゅーすじゅーす","kanaboon":"かなぶーん","flow":"ふろう","reol":"れをる","maisondes":"めぞんで","nomelonnolemon":"のーめろんのーれもん","unfairrule":"あんふぇあるーる","sweetsteady":"すいーとすてでぃ すいすて","cutiestreet":"きゅーてぃーすとりーと きゅーすと","humbreaders":"はんぶれっだーず","04limitedsazabys":"ふぉーりみてっどさざびーず","blueencount":"ぶるーえんかうんと","creephyp":"くりーぷはいぷ","gogovanillas":"ごーごーばにらず","dish":"でぃっしゅ","lisa":"りさ","aimer":"えめ","superbeaver":"すーぱーびーばー","official髭男dism":"ひげだん","kinggnu":"きんぐぬー","vaundy":"ばうんでぃ","ado":"あど","chicowithhoneyworks":"ちこ はにーわーくす","西野かな":"にしのかな かな kana","mrsGREENAPPLE":"みせす"};
 function norm(s){return (s||"").toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・\-_.!！?？'’/]/g,"");}
@@ -123,6 +123,7 @@ function apply(){
  });
  $("#empty").classList.toggle("hidden",visible>0||matched);
 }
+$$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.day===day));
 $$(".tab").forEach(t=>t.onclick=()=>{day=t.dataset.day;$$(".tab").forEach(x=>x.classList.toggle("active",x===t));apply();});
 $("#search").oninput=apply;$("#only").onchange=apply;apply();
 // lightbox pinch zoom
