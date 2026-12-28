@@ -117,7 +117,7 @@ function apply(){
  const matched=prMatched(q);
  $$(".day").forEach(sec=>{
   const strips=[...sec.querySelectorAll(".pr-strip")];
-  if(heartonly){strips.forEach(el=>el.classList.add("hidden"));}else if(!q){strips.forEach(el=>el.classList.remove("hidden"));}
+  if(heartonly){let cnt=0;[...sec.children].forEach(el=>{if(el.classList.contains("card")&&!el.classList.contains("hidden"))cnt++;else if(el.classList.contains("pr-strip")){const show=cnt>=3;el.classList.toggle("hidden",!show);if(show)cnt=0;}});}else if(!q){strips.forEach(el=>el.classList.remove("hidden"));}
   else if(matched){
    const hasVisible=[...sec.querySelectorAll(".card")].some(c=>!c.classList.contains("hidden"));
    const showHere=hasVisible||sec.dataset.day===day;
